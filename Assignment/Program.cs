@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
 
 builder.Services.AddDbContext<DatabaseContext>(options =>
-    options.UseSqlServer(configuration.GetConnectionString("RmsDbConnection")));
+    options.UseSqlServer(configuration.GetConnectionString("DbConnection")));
 
 var jwtSettings = configuration.GetSection("JwtSettings");
 var key = Encoding.ASCII.GetBytes(jwtSettings["SecretKey"]);
